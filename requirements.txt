@@ -2,6 +2,5 @@ pymupdf
 langchain-text-splitters
 sentence-transformers
 chromadb
-groq
+ollama
 streamlit
-python-dotenv
