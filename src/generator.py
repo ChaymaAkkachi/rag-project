@@ -1,3 +1,4 @@
+import re
 import ollama
 from src.retriever import retrieve
 from src.prompt import build_messages
@@ -23,10 +24,18 @@ def generate_answer(question, k=4):
     )
     answer = response["message"]["content"].strip()
 
-    # Sources = unique (file, page) pairs of the chunks given to the LLM
+    # Sources = only the (file, page) pairs the LLM cited in its answer
     if answer.startswith("Not enough information"):
         sources = []
     else:
-        sources = sorted({(c["source"], c["page"]) for c in chunks})
+        cited = set()
+        # Find every bracket like [paper2.pdf, p.2, p.4]
+        for bracket in re.findall(r"\[(paper\d+\.pdf[^\]]*)\]", answer):
+            filename = re.match(r"paper\d+\.pdf", bracket).group()
+            for page in re.findall(r"p\.\s*(\d+)", bracket):
+                cited.add((filename, int(page)))
+        sources = sorted(cited)
+        if not sources:  # the model forgot to cite: fall back to all chunks
+            sources = sorted({(c["source"], c["page"]) for c in chunks})
 
     return {"answer": answer, "sources": sources, "chunks": chunks}

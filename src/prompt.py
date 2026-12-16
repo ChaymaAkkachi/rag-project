@@ -5,7 +5,8 @@ Rules:
 - Do not use outside knowledge and do not invent facts.
 - Be clear and concise.
 - Answer in the same language as the question.
-- After each fact, cite the source like this: [paper1.pdf, p.3]."""
+- Give a complete answer (2 to 4 sentences) using ALL relevant chunks, not just the first one.
+- After each fact, cite the source like this: [paper1.pdf, p.3]. Do not mention chunk numbers."""
 
 
 def build_context(chunks):
