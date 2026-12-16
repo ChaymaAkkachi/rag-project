@@ -5,8 +5,7 @@ using Retrieval-Augmented Generation (RAG). It retrieves the most relevant
 passages, sends them to an LLM, and returns an answer with its sources
 (document and page).
 
-**Module:** Prompt Engineering & Agentic IA, 5th year Computer Engineering
-
+**Module:** Prompt Engineering & Agentic IA
 ## Corpus
 
 | File | Paper | Source |
