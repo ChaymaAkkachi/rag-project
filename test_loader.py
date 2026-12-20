@@ -13,6 +13,6 @@ for source, n in counts.items():
 
 # Preview one page
 sample = pages[2]
-print("\n--- Sample ---")
+print("\n Sample page:")
 print("Source:", sample["source"], "| Page:", sample["page"])
 print(sample["text"][:500])
